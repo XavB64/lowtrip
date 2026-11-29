@@ -51,7 +51,7 @@ logger = logging.getLogger(__name__)
 
 
 def return_400_no_route(err: RouteNotFoundError):
-    with sentry_sdk.push_scope() as scope:
+    with sentry_sdk.new_scope() as scope:
         scope.set_tag("transport", err.transport_mean)
         scope.set_tag("error_type", "NO_ROUTE")
         sentry_sdk.capture_exception(err)
@@ -67,7 +67,7 @@ def return_400_no_route(err: RouteNotFoundError):
 
 
 def return_400_no_station(err: StationNotFoundError):
-    with sentry_sdk.push_scope() as scope:
+    with sentry_sdk.new_scope() as scope:
         scope.set_tag("city", err.city)
         scope.set_tag("error_type", "NO_TRAIN_STATION")
         sentry_sdk.capture_exception(err)
@@ -76,7 +76,7 @@ def return_400_no_station(err: StationNotFoundError):
 
 
 def return_503_external_service_down(err: ExternalServiceDownError):
-    with sentry_sdk.push_scope() as scope:
+    with sentry_sdk.new_scope() as scope:
         scope.set_tag("service", err.service)
         scope.set_tag("error_type", "EXTERNAL_SERVICE_DOWN")
         sentry_sdk.capture_exception(err)
