@@ -78,15 +78,15 @@ export const SimulationProvider = ({ children }: { children: ReactNode }) => {
 
   const removeStep = useCallback(
     (trip: TRIP_TYPE, index: number) => {
-      if (trip === TRIP_TYPE.MAIN) {
-        setSteps(steps.filter((step) => step.index !== index));
-      } else {
-        setAlternativeSteps(
-          alternativeSteps.filter((step) => step.index !== index),
-        );
-      }
+      const setTripSteps =
+        trip === TRIP_TYPE.MAIN ? setSteps : setAlternativeSteps;
+      setTripSteps((previous) =>
+        previous
+          .filter((step) => step.index !== index)
+          .map((step, i) => ({ ...step, index: i + 1 })),
+      );
     },
-    [steps, alternativeSteps, setSteps, setAlternativeSteps],
+    [setSteps, setAlternativeSteps],
   );
 
   const updateStep = useCallback(
